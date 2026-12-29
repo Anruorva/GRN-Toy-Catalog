@@ -491,7 +491,10 @@ export async function generateCatalogPdf(
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(cols === 2 ? 10.5 : 8.5);
       const priceW = Math.min(innerW * 0.65, doc.getTextWidth(priceLabel) + 7);
-      doc.setFillColor(...(product.available ? COLORS.pink : COLORS.slate));
+      const priceColor: readonly [number, number, number] = product.available
+        ? COLORS.pink
+        : COLORS.slate;
+      doc.setFillColor(priceColor[0], priceColor[1], priceColor[2]);
       doc.roundedRect(imgBoxX, bottomRowY, priceW, pillH, 3, 3, 'F');
       doc.setTextColor(...COLORS.white);
       doc.text(priceLabel, imgBoxX + 3.5, bottomRowY + (cols === 2 ? 4.8 : 4.1));
